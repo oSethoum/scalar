@@ -75,22 +75,49 @@ scalar.Handler(&scalar.Options{SpecContent: map[string]interface{}{...}})
 | `SpecURL` | `string` | URL to a remote OpenAPI spec |
 | `SpecContent` | `any` | Raw spec as string, map, or func |
 | `Layout` | `Layout` | `"modern"` (default) or `"classic"` |
-| `Theme` | `ThemeId` | Theme identifier (default, alternate, moon, purple, solarized, etc.) |
+| `Theme` | `ThemeId` | Theme identifier (see below) |
 | `DarkMode` | `bool` | Enable dark mode |
+| `ForceDarkModeState` | `string` | Force `"dark"` or `"light"` mode |
+| `HideDarkModeToggle` | `bool` | Hide the dark mode toggle |
 | `IsEditable` | `bool` | Allow editing the spec in the UI |
 | `ShowSidebar` | `bool` | Show the sidebar |
+| `ShowOperationId` | `bool` | Show operation IDs |
+| `ShowDeveloperTools` | `string` | `"never"`, `"always"`, or `"localhost"` |
 | `HideModels` | `bool` | Hide model schemas |
+| `HideClientButton` | `bool` | Hide the API client button |
 | `HideDownloadButton` | `bool` | Hide the download button |
+| `HideSearch` | `bool` | Hide the search bar |
+| `HideTestRequestButton` | `bool` | Hide the test request button |
 | `SearchHotKey` | `string` | Custom search hotkey |
-| `Authentication` | `string` | Authentication configuration |
-| `Proxy` | `string` | Proxy URL |
+| `Authentication` | `any` | Authentication configuration |
+| `ProxyUrl` | `string` | Proxy URL for API requests |
+| `OAuth2RedirectUri` | `string` | OAuth2 redirect URI |
 | `BaseServerURL` | `string` | Base server URL |
 | `CustomCss` | `string` | Custom CSS to inject |
-| `PathRouting` | `string` | Path routing configuration |
+| `PathRouting` | `any` | Path routing config (`{basePath: string}`) |
+| `WithDefaultFonts` | `bool` | Use Scalar's default fonts |
+| `DefaultHttpClient` | `any` | Default HTTP client for code samples |
+| `DefaultOpenFirstTag` | `bool` | Expand the first tag by default |
+| `DefaultOpenAllTags` | `bool` | Expand all tags by default |
+| `PersistAuth` | `bool` | Persist authentication between sessions |
+| `DocumentDownloadType` | `string` | `"none"`, `"both"`, `"yaml"`, `"json"`, or `"direct"` |
+| `ExpandAllModelSections` | `bool` | Expand all model sections |
+| `ExpandAllResponses` | `bool` | Expand all responses |
+| `ExpandAllSchemaProperties` | `bool` | Expand all schema properties |
+| `OperationTitleSource` | `string` | Use `"summary"` or `"path"` for operation titles |
+| `OrderRequiredPropertiesFirst` | `bool` | Show required properties first in schemas |
+| `MCP` | `any` | MCP (Model Context Protocol) config (`{name, url, disabled}`) |
+| `MetaData` | `any` | SEO metadata |
+| `Favicon` | `string` | Path to a favicon image |
+| `HiddenClients` | `any` | HTTP clients to hide from code samples |
 
 ### Available themes
 
-`ThemeDefault`, `ThemeAlternate`, `ThemeMoon`, `ThemePurple`, `ThemeSolarized`, `ThemeBluePlanet`, `ThemeDeepSpace`, `ThemeSaturn`, `ThemeKepler`, `ThemeMars`, `ThemeNone`
+**Base themes:**
+`ThemeDefault`, `ThemeAlternate`, `ThemeMoon`, `ThemePurple`, `ThemeSolarized`, `ThemeBluePlanet`, `ThemeDeepSpace`, `ThemeSaturn`, `ThemeKepler`, `ThemeMars`, `ThemeNone`, `ThemeStarlight`
+
+**Accent variants:**
+`ThemeDefaultAccent`, `ThemeAlternateAccent`, `ThemeMoonAccent`, `ThemePurpleAccent`, `ThemeSolarizedAccent`, `ThemeBluePlanetAccent`, `ThemeDeepSpaceAccent`, `ThemeSaturnAccent`, `ThemeKeplerAccent`, `ThemeMarsAccent`
 
 ## License
 

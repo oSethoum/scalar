@@ -75,18 +75,29 @@ const customThemeCSS = `
 type ThemeId string
 
 const (
-	ThemeDefault    ThemeId = "default"
-	ThemeAlternate  ThemeId = "alternate"
-	ThemeMoon       ThemeId = "moon"
-	ThemePurple     ThemeId = "purple"
-	ThemeSolarized  ThemeId = "solarized"
-	ThemeBluePlanet ThemeId = "bluePlanet"
-	ThemeDeepSpace  ThemeId = "deepSpace"
-	ThemeSaturn     ThemeId = "saturn"
-	ThemeKepler     ThemeId = "kepler"
-	ThemeMars       ThemeId = "mars"
-	ThemeNone       ThemeId = "none"
-	ThemeNil        ThemeId = ""
+	ThemeDefault         ThemeId = "default"
+	ThemeAlternate       ThemeId = "alternate"
+	ThemeMoon            ThemeId = "moon"
+	ThemePurple          ThemeId = "purple"
+	ThemeSolarized       ThemeId = "solarized"
+	ThemeBluePlanet      ThemeId = "bluePlanet"
+	ThemeDeepSpace       ThemeId = "deepSpace"
+	ThemeSaturn          ThemeId = "saturn"
+	ThemeKepler          ThemeId = "kepler"
+	ThemeMars            ThemeId = "mars"
+	ThemeNone            ThemeId = "none"
+	ThemeDefaultAccent   ThemeId = "default-accent"
+	ThemeAlternateAccent ThemeId = "alternate-accent"
+	ThemeMoonAccent      ThemeId = "moon-accent"
+	ThemePurpleAccent    ThemeId = "purple-accent"
+	ThemeSolarizedAccent ThemeId = "solarized-accent"
+	ThemeBluePlanetAccent ThemeId = "bluePlanet-accent"
+	ThemeDeepSpaceAccent ThemeId = "deepSpace-accent"
+	ThemeSaturnAccent    ThemeId = "saturn-accent"
+	ThemeKeplerAccent    ThemeId = "kepler-accent"
+	ThemeMarsAccent      ThemeId = "mars-accent"
+	ThemeStarlight       ThemeId = "starlight"
+	ThemeNil             ThemeId = ""
 )
 
 type Layout string
@@ -97,27 +108,48 @@ const (
 )
 
 type Options struct {
-	CDN                string   `json:"cdn,omitempty"`
-	PageTitle          string   `json:"pageTitle,omitempty"`
-	SpecFile           string   `json:"-"`
-	SpecURL            string   `json:"specUrl,omitempty"`
-	SpecContent        any      `json:"specContent,omitempty"`
-	Layout             Layout   `json:"layout,omitempty"`
-	DarkMode           bool     `json:"darkMode,omitempty"`
-	Theme              ThemeId  `json:"theme,omitempty"`
-	IsEditable         bool     `json:"isEditable,omitempty"`
-	SearchHotKey       string   `json:"searchHotKey,omitempty"`
-	MetaData           string   `json:"metaData,omitempty"`
-	HiddenClients      []string `json:"hiddenClients,omitempty"`
-	HideModels         bool     `json:"hideModels,omitempty"`
-	PathRouting        string   `json:"pathRouting,omitempty"`
-	Authentication     string   `json:"authentication,omitempty"`
-	CustomCss          string   `json:"customCss,omitempty"`
-	BaseServerURL      string   `json:"baseServerUrl,omitempty"`
-	WithDefaultFonts   bool     `json:"withDefaultFonts,omitempty"`
-	HideDownloadButton bool     `json:"hideDownloadButton,omitempty"`
-	Proxy              string   `json:"proxy,omitempty"`
-	ShowSidebar        bool     `json:"showSidebar,omitempty"`
+	CDN                     string   `json:"cdn,omitempty"`
+	PageTitle               string   `json:"pageTitle,omitempty"`
+	SpecFile                string   `json:"-"`
+	SpecURL                 string   `json:"specUrl,omitempty"`
+	SpecContent             any      `json:"specContent,omitempty"`
+	Layout                  Layout   `json:"layout,omitempty"`
+	Theme                   ThemeId  `json:"theme,omitempty"`
+	DarkMode                bool     `json:"darkMode,omitempty"`
+	ForceDarkModeState      string   `json:"forceDarkModeState,omitempty"`
+	HideDarkModeToggle      bool     `json:"hideDarkModeToggle,omitempty"`
+	IsEditable              bool     `json:"isEditable,omitempty"`
+	SearchHotKey            string   `json:"searchHotKey,omitempty"`
+	MetaData                any      `json:"metaData,omitempty"`
+	Favicon                 string   `json:"favicon,omitempty"`
+	HiddenClients           any      `json:"hiddenClients,omitempty"`
+	HideModels              bool     `json:"hideModels,omitempty"`
+	HideClientButton        bool     `json:"hideClientButton,omitempty"`
+	HideSearch              bool     `json:"hideSearch,omitempty"`
+	HideTestRequestButton   bool     `json:"hideTestRequestButton,omitempty"`
+	HideDownloadButton      bool     `json:"hideDownloadButton,omitempty"`
+	ShowSidebar             bool     `json:"showSidebar,omitempty"`
+	ShowOperationId         bool     `json:"showOperationId,omitempty"`
+	ShowDeveloperTools      string   `json:"showDeveloperTools,omitempty"`
+	PathRouting             any      `json:"pathRouting,omitempty"`
+	Authentication          any      `json:"authentication,omitempty"`
+	ProxyUrl                string   `json:"proxyUrl,omitempty"`
+	OAuth2RedirectUri       string   `json:"oauth2RedirectUri,omitempty"`
+	CustomCss               string   `json:"customCss,omitempty"`
+	BaseServerURL           string   `json:"baseServerUrl,omitempty"`
+	WithDefaultFonts        bool     `json:"withDefaultFonts,omitempty"`
+	DefaultHttpClient       any      `json:"defaultHttpClient,omitempty"`
+	DefaultOpenFirstTag     bool     `json:"defaultOpenFirstTag,omitempty"`
+	DefaultOpenAllTags      bool     `json:"defaultOpenAllTags,omitempty"`
+	PersistAuth             bool     `json:"persistAuth,omitempty"`
+	DocumentDownloadType    string   `json:"documentDownloadType,omitempty"`
+	ExpandAllModelSections  bool     `json:"expandAllModelSections,omitempty"`
+	ExpandAllResponses      bool     `json:"expandAllResponses,omitempty"`
+	ExpandAllSchemaProperties bool   `json:"expandAllSchemaProperties,omitempty"`
+	OperationTitleSource    string   `json:"operationTitleSource,omitempty"`
+	OrderRequiredPropertiesFirst bool `json:"orderRequiredPropertiesFirst,omitempty"`
+	MCP                     any      `json:"mcp,omitempty"`
+	Proxy                   string   `json:"proxy,omitempty"`
 }
 
 func defaultOptions(opts Options) *Options {
