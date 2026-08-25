@@ -1,6 +1,6 @@
-# fiber-scalar
+# scalar
 
-A zero-dependency Scalar API reference handler for Go's standard `net/http` package.
+A zero-dependency Scalar API reference handler for Go's `net/http` package.
 
 Always uses the latest version of [Scalar](https://github.com/scalar/scalar) via CDN.
 
@@ -9,21 +9,21 @@ Always uses the latest version of [Scalar](https://github.com/scalar/scalar) via
 - Serves the Scalar API reference for your OpenAPI/Swagger spec
 - Zero external dependencies — only uses Go standard library
 - Always points to the latest Scalar CDN release
-- Works with `net/http`, Fiber v3, or any framework that accepts standard handlers
+- Works with any framework that accepts standard `net/http` handlers
 
 ## Installation
 
 ```bash
-go get github.com/oSethoum/fiber-scalar
+go get github.com/oSethoum/scalar
 ```
 
 ## Usage
 
 ```go
-import scalar "github.com/oSethoum/fiber-scalar"
+import "github.com/oSethoum/scalar"
 ```
 
-### Example with net/http
+### Example
 
 ```go
 package main
@@ -31,36 +31,11 @@ package main
 import (
 	"net/http"
 
-	scalar "github.com/oSethoum/fiber-scalar"
+	"github.com/oSethoum/scalar"
 )
 
 func main() {
 	http.HandleFunc("/docs", scalar.Handler(&scalar.Options{
-		SpecFile:   "./docs/swagger.json",
-		Layout:     scalar.LayoutClassic,
-		Theme:      scalar.ThemeSolarized,
-		DarkMode:   true,
-		PageTitle:  "My API Docs",
-	}))
-
-	http.ListenAndServe(":5000", nil)
-}
-```
-
-### Example with Fiber v3
-
-```go
-package main
-
-import (
-	"github.com/gofiber/fiber/v3"
-	scalar "github.com/oSethoum/fiber-scalar"
-)
-
-func main() {
-	app := fiber.New()
-
-	app.Get("/docs", scalar.Handler(&scalar.Options{
 		SpecFile:  "./docs/swagger.json",
 		Layout:    scalar.LayoutClassic,
 		Theme:     scalar.ThemeSolarized,
@@ -68,7 +43,7 @@ func main() {
 		PageTitle: "My API Docs",
 	}))
 
-	app.Listen(":5000")
+	http.ListenAndServe(":5000", nil)
 }
 ```
 
